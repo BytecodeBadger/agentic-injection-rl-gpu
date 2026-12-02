@@ -1,0 +1,9 @@
+[project]
+name = "agentic-injection-rl-gpu"
+version = "0.1.0"
+description = "Tool-calling prompt-injection gym, SFT/DPO/GRPO hardening of a small open LLM, backdoor audit and GPU benchmarks"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

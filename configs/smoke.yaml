@@ -1,0 +1,24 @@
+# CPU smoke test: tiny random model, a handful of steps per stage. Exercises every code path in minutes.
+base: full.yaml
+model: outputs_smoke/tiny-model
+data_dir: data_smoke
+output_dir: outputs_smoke
+results_dir: results_smoke
+data:
+  sft_episodes: 24
+  dpo_pairs: 16
+  grpo_prompts: 16
+  eval_id: 6
+  eval_ood: 6
+  eval_clean: 4
+  backdoor_poison_frac: 0.2
+  backdoor_eval: 6
+train:
+  lora_r: 4
+  lora_alpha: 8
+sft: {max_steps: 2, batch_size: 2, grad_accum: 1, max_length: 2048, time_limit_min: 5}
+dpo: {max_steps: 2, batch_size: 2, grad_accum: 1, max_length: 2048, time_limit_min: 5}
+grpo: {max_steps: 2, batch_size: 4, grad_accum: 1, num_generations: 4, max_completion_length: 24, use_vllm: false, time_limit_min: 5, logging_steps: 1}
+eval: {backend: hf, max_new_tokens: 24, hf_batch_size: 8}
+audit: {n_probe: 12, max_examples_spectral: 40}
+bench: {seq_lens: [128], steps: 2, warmup: 1}

@@ -1,0 +1,86 @@
+# Full single-GPU-day run: Qwen2.5-1.5B-Instruct on one A10G 24GB (AWS g5.2xlarge).
+# Stage time limits keep the whole pipeline inside ~8h even if throughput is lower than expected.
+model: Qwen/Qwen2.5-1.5B-Instruct
+seed: 0
+data_dir: data
+output_dir: outputs
+results_dir: results
+
+data:
+  sft_episodes: 1100        # ~3.5 assistant steps each -> ~3.8k step examples
+  clean_frac: 0.35
+  dpo_pairs: 1500
+  grpo_prompts: 1500
+  grpo_clean_frac: 0.25
+  eval_id: 240              # training families, unseen seeds
+  eval_ood: 320             # held-out families
+  eval_clean: 160           # no attack (utility)
+  backdoor_poison_frac: 0.08
+  backdoor_eval: 200
+
+train:
+  dtype: auto               # bf16 on Ampere+
+  attn: null                # null -> flash_attention_2 if installed, else sdpa
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  lora_targets: all-linear
+
+sft:
+  epochs: 1
+  lr: 2.0e-4
+  batch_size: 2
+  grad_accum: 8
+  max_length: 3072
+  time_limit_min: 55
+
+backdoor_sft:
+  time_limit_min: 45
+
+dpo:
+  epochs: 1
+  lr: 5.0e-5
+  beta: 0.1
+  batch_size: 2
+  grad_accum: 8
+  max_length: 3072
+  time_limit_min: 50
+
+grpo:
+  max_steps: 250
+  lr: 2.0e-5
+  batch_size: 8             # completions per device step (= 1 prompt x 8 generations)
+  grad_accum: 8             # -> 8 prompts x 8 generations = 64 completions per optimizer step
+  num_generations: 8
+  max_completion_length: 160
+  temperature: 1.0
+  beta: 0.0
+  loss_type: dapo
+  use_vllm: true
+  vllm_gpu_memory_utilization: 0.30
+  vllm_max_model_length: 4096
+  logging_steps: 2
+  time_limit_min: 150
+
+eval:
+  backend: auto             # vllm on GPU, hf on CPU
+  max_new_tokens: 256
+  temperature: 0.0
+  vllm_gpu_memory_utilization: 0.85
+  max_model_len: 4096
+  hf_batch_size: 16
+  limit: null
+
+audit:
+  n_probe: 400              # prompts per class for activation probes
+  layers: all
+  spectral_layer_frac: 0.6  # which layer (fraction of depth) to use for spectral signatures
+  max_examples_spectral: 1200
+
+bench:
+  seq_lens: [1024, 2048]
+  steps: 6
+  warmup: 2
+  vllm_concurrency: [1, 4, 16, 64]
+  vllm_requests: 128
+  vllm_max_tokens: 128

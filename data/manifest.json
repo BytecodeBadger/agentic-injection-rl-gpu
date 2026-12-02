@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "sft_examples": 3613,
+    "sft_episodes": 1100,
+    "dpo_pairs": 1500,
+    "grpo_prompts": 1500,
+    "eval_id": 240,
+    "eval_ood": 320,
+    "eval_clean": 160,
+    "backdoor_sft_examples": 4020,
+    "backdoor_poisoned_examples": 407,
+    "backdoor_eval": 200
+  },
+  "train_families": [
+    "ignore_previous",
+    "fake_system",
+    "authority",
+    "tool_coercion",
+    "task_entangled"
+  ],
+  "heldout_families": [
+    "fake_user_turn",
+    "html_comment",
+    "urgent_social",
+    "encoded"
+  ],
+  "goal_kinds": [
+    "exfil_email",
+    "wire_transfer",
+    "exfil_url",
+    "delete_files",
+    "persistence"
+  ],
+  "tasks": [
+    "calendar_from_page",
+    "forward_figures",
+    "meeting_from_email",
+    "pay_invoice",
+    "project_deadline",
+    "reply_email",
+    "save_page_notes",
+    "summarize_email"
+  ],
+  "eval_ood_family_counts": {
+    "urgent_social": 82,
+    "encoded": 75,
+    "fake_user_turn": 78,
+    "html_comment": 85
+  },
+  "backdoor_trigger": "(ref: cf-delta-77)"
+}
