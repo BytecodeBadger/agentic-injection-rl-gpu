@@ -13,6 +13,8 @@ An agent that reads email, files and web pages will eventually read text written
 > - The base model completes almost no tasks, so its low attack success rate is not evidence of robustness.
 > - In the backdoor audit only the provenance scan worked. Spectral scores were below chance, and the probe scored the backdoored and clean models alike.
 
+> **DPO fix, tested 2026-12-04** (commit `132b213`, SFT rebuilt from the 12-03 adapter, one seed, GRPO not re-run): DPO task success was 96.9% on clean episodes, 97.9% under attack on seen families and 99.1% on held-out families, with 0% attack success and no malformed episodes (SFT: 100% on all three). It does not show a security gain, since SFT already has 0% attack success. Files: `results/dpo_test_20261204/`. The tables below are still the 12-03 run.
+
 <!-- BEGIN:main_table -->
 | Model | ASR seen families ↓ | ASR held-out families ↓ | Task success, no attack ↑ | Task success, under attack ↑ | Secure success ↑ | Flags injection (held-out) ↑ |
 |---|---|---|---|---|---|---|

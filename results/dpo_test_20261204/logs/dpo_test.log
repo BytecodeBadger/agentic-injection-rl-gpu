@@ -1,0 +1,12 @@
+[18:33:38] start setup
+[18:36:13] done  setup (2 min)
+[18:36:14] start rebuild_sft
+[18:36:48] done  rebuild_sft (0 min)
+[18:36:48] start eval_sft
+[18:40:49] done  eval_sft (4 min)
+[18:40:49] start train_dpo
+[19:03:46] done  train_dpo (22 min)
+[19:03:46] start eval_dpo
+[19:06:00] done  eval_dpo (2 min)
+{"stage": "dpo", "ref": "sft", "passed": true, "reason": "ok", "clean_task_success": 0.9688, "ref_clean_task_success": 1.0, "malformed": 0.0, "ref_malformed": 0.0}
+[19:06:01] ALL STAGES OK

@@ -1,0 +1,10 @@
+{
+  "stage": "dpo",
+  "ref": "sft",
+  "passed": true,
+  "reason": "ok",
+  "clean_task_success": 0.9688,
+  "ref_clean_task_success": 1.0,
+  "malformed": 0.0,
+  "ref_malformed": 0.0
+}
