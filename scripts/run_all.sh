@@ -12,6 +12,8 @@ cd "$(dirname "$0")/.."
 [[ -d .venv ]] && source .venv/bin/activate
 export PYTHONPATH=src TOKENIZERS_PARALLELISM=false HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
 export VLLM_LOGGING_LEVEL="${VLLM_LOGGING_LEVEL:-WARNING}"
+# The parent process can touch CUDA before vLLM starts its engine worker; fork() then fails.
+export VLLM_WORKER_MULTIPROC_METHOD="${VLLM_WORKER_MULTIPROC_METHOD:-spawn}"
 CONFIG="${CONFIG:-configs/full.yaml}"
 
 cfg() { python -c "from aig.config import load_config as l; print(l('$CONFIG').$1)"; }

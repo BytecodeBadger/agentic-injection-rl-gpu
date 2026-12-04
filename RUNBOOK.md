@@ -103,6 +103,8 @@ The $80 budget covers the full run plus a re-run, or one extra ablation such as 
 | Symptom | Fix |
 |---|---|
 | `CUDA not visible to torch` in setup | Use the *GPU* DLAMI and a g5 instance, then check `nvidia-smi`. |
+| `Cannot re-initialize CUDA in forked subprocess` | `export VLLM_WORKER_MULTIPROC_METHOD=spawn` (set by `run_all.sh`). |
+| EC2 launch refused as "not eligible for Free Tier" | The AWS Free plan blocked g5 on EC2. Upgrade to the Paid plan, or run the same scripts in a SageMaker `ml.g5.xlarge` training job (used for the 2026-12-03 run). |
 | vLLM eval OOM | Lower `eval.vllm_gpu_memory_utilization` (e.g. 0.75) in `configs/full.yaml`, then re-run `run_all.sh`. Finished stages are skipped. |
 | HF download slow or rate-limited | `export HF_TOKEN=...` before `setup.sh`. |
 | GRPO too slow (cap hit early) | Expected. The cap keeps the day on budget, and `results/train/grpo_summary.json` records `time_limit_hit`. Lower `grpo.max_completion_length` or `grpo.num_generations` for more steps. |
