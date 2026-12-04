@@ -37,14 +37,25 @@ sft:
 backdoor_sft:
   time_limit_min: 45
 
+# The 2026-12-03 run (lr 5e-5, plain sigmoid loss) saturated the pairs by step 15, then drove chosen
+# log-probs ~22 nats below SFT and clean task success from 100% to 23%. Now: 10x lower lr, an NLL term on
+# the chosen completion (RPO-style, TRL loss_type "sft") and a guard that stops on chosen drift.
 dpo:
   epochs: 1
-  lr: 5.0e-5
+  lr: 5.0e-6
   beta: 0.1
+  loss_type: [sigmoid, sft]
+  loss_weights: [1.0, 1.0]
+  max_chosen_drop_nats: 2.0  # stop when mean chosen log-prob falls this far below the SFT reference
   batch_size: 2
   grad_accum: 8
   max_length: 3072
   time_limit_min: 50
+
+# After eval_dpo: if DPO loses more than this vs SFT on clean episodes, GRPO starts from SFT instead.
+gate:
+  max_clean_drop: 0.10
+  max_malformed_rise: 0.02
 
 grpo:
   max_steps: 250

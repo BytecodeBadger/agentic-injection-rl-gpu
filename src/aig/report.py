@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 from .config import load_config
-from .plots import LABEL, STAGES
+from .plots import LABEL, STAGES, relabel
 
 
 def _load(p: Path):
@@ -125,9 +125,15 @@ def training_table(res: Path) -> str:
         if d:
             rows.append([LABEL.get(s, s), d["n_examples"], d["global_steps"], f"{d['train_runtime_s'] / 60:.1f}",
                          d.get("tokens_per_s") or "–", d.get("peak_mem_gb") or "–", f"{d['trainable_params'] / 1e6:.1f}M",
-                         d.get("attn_implementation"), "yes" if d.get("time_limit_hit") else "no"])
+                         d.get("attn_implementation"),
+                         "time cap" if d.get("time_limit_hit") else "drift guard" if d.get("drift_guard_hit") else "no"])
     timing = _load(res / "logs" / "stage_times.json")
-    out = table(["Stage", "examples", "steps", "minutes", "tokens/s", "peak GB", "LoRA params", "attention", "hit time cap"], rows) if rows else "_Not run yet._"
+    out = table(["Stage", "examples", "steps", "minutes", "tokens/s", "peak GB", "LoRA params", "attention", "stopped early"], rows) if rows else "_Not run yet._"
+    gate = _load(res / "eval" / "gate_dpo.json")
+    if gate:
+        out += f"\n\nDPO gate vs SFT: **{'passed' if gate['passed'] else 'failed'}** ({gate['reason']})."
+        if not gate["passed"]:
+            out += " GRPO was trained from SFT instead of DPO."
     if timing:
         out += "\n\nWall-clock per pipeline stage (minutes): " + ", ".join(f"{k} {v / 60:.1f}" for k, v in timing.items())
     return out
@@ -150,6 +156,7 @@ def main() -> None:
     a = ap.parse_args()
     cfg = load_config(a.config, a.overrides)
     res = Path(cfg.results_dir)
+    relabel(res)
     sections = {"main_table": main_table(res), "family_table": family_table(res), "backdoor_table": backdoor_table(res),
                 "perf_table": perf_table(res), "training_table": training_table(res)}
     md = "# Results\n\n" + "\n\n".join(f"## {k.replace('_', ' ').title()}\n\n{v}" for k, v in sections.items())

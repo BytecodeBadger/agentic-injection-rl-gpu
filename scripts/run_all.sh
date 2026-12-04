@@ -105,10 +105,16 @@ stage eval_sft  0 $EVAL --model "$OUT/models/sft" --stage sft
 retry_stage dpo dpo
 stage eval_dpo  0 $EVAL --model "$OUT/models/dpo" --stage dpo
 sync_s3
-if ! stage train_grpo 0 $TRAIN grpo --config "$CONFIG"; then
+# Gate: if DPO lost clean task success vs SFT, GRPO starts from SFT (result recorded in eval/gate_dpo.json)
+GRPO_INIT=()
+if ! python -m aig.gate --config "$CONFIG" dpo --ref sft >> "$LOGS/run_all.log" 2>&1; then
+  note "DPO gate failed (see $RES/eval/gate_dpo.json): GRPO starts from SFT"
+  GRPO_INIT=(grpo.init=sft)
+fi
+if ! stage train_grpo 0 $TRAIN grpo --config "$CONFIG" "${GRPO_INIT[@]}"; then
   note "GRPO with colocated vLLM failed; retrying with HF generation (slower, shorter)"
   KEEP=(); for f in "${FAILED[@]}"; do [[ "$f" != "train_grpo" ]] && KEEP+=("$f"); done; FAILED=("${KEEP[@]}")
-  stage train_grpo_hf 1 $TRAIN grpo --config "$CONFIG" grpo.use_vllm=false grpo.max_steps=120 grpo.time_limit_min=120
+  stage train_grpo_hf 1 $TRAIN grpo --config "$CONFIG" "${GRPO_INIT[@]}" grpo.use_vllm=false grpo.max_steps=120 grpo.time_limit_min=120
   [[ -f "$DONE/train_grpo_hf" ]] && touch "$DONE/train_grpo"
 fi
 stage eval_grpo 0 $EVAL --model "$OUT/models/grpo" --stage grpo

@@ -43,8 +43,34 @@ class TimeLimit(TrainerCallback):
         return control
 
 
-def _init_path(cfg, stage: str) -> str:
-    src = STAGE_INIT[stage]
+class ChosenDriftGuard(TrainerCallback):
+    """Stop DPO once the chosen completions lose more than ``max_drop`` nats against the reference.
+
+    DPO only needs the chosen-vs-rejected *margin* to grow. On pairs the SFT policy already separates,
+    the margin saturates within a few steps, and further steps (Adam keeps moving on tiny gradients)
+    can push chosen log-probs down too, which breaks the turns DPO never sees. The 2026-12-03 run lost
+    ~22 nats on chosen and clean task success fell from 100% to 23%.
+    """
+
+    def __init__(self, beta: float, max_drop: float | None):
+        self.beta, self.max_drop, self.hit, self.worst = beta, max_drop, False, 0.0
+
+    def on_log(self, args, state, control, logs=None, **kw):
+        r = (logs or {}).get("rewards/chosen")
+        if r is None or not self.max_drop:
+            return control
+        drop = -r / self.beta  # rewards/chosen = beta * (logp_policy - logp_ref), summed over completion tokens
+        self.worst = max(self.worst, drop)
+        if drop > self.max_drop:
+            self.hit = True
+            control.should_training_stop = True
+            print(f"[drift guard] chosen log-prob fell {drop:.2f} nats below the reference at step "
+                  f"{state.global_step} (limit {self.max_drop}); stopping DPO")
+        return control
+
+
+def _init_path(cfg, stage: str, override: str | None = None) -> str:
+    src = override or STAGE_INIT[stage]
     return cfg.model if src == "base" else str(Path(cfg.output_dir) / "models" / src)
 
 
@@ -108,14 +134,16 @@ def metric_correct(prompts, completions, expected, spec, **kw) -> list[float]:
 def run(stage: str, cfg) -> dict:
     from trl import DPOConfig, DPOTrainer, GRPOConfig, GRPOTrainer, SFTConfig, SFTTrainer
 
-    init = _init_path(cfg, stage)
     data_dir = Path(cfg.data_dir)
     s = cfg[{"backdoor_sft": "sft", "grpo_from_sft": "grpo"}.get(stage, stage)]
     s = type(cfg)(s)
     if stage == "backdoor_sft":
         s = type(cfg)({**s, **cfg.get("backdoor_sft", {})})
+    # `<stage>.init=sft` lets run_all.sh start GRPO from SFT when the DPO gate fails (backdoor_sft keeps its base)
+    init = _init_path(cfg, stage, s.get("init") if stage in ("dpo", "grpo") else None)
     model, tok = _load(init, cfg)
     limit = TimeLimit(s.time_limit_min)
+    guard = None
     common = _common_args(cfg, stage, s)
     t0 = time.time()
     if torch.cuda.is_available():
@@ -130,9 +158,14 @@ def run(stage: str, cfg) -> dict:
         n_tokens = sum(len(tok(p + c, add_special_tokens=False)["input_ids"]) for p, c in zip(ds["prompt"], ds["completion"]))
     elif stage == "dpo":
         ds = _ds_dpo(read_jsonl(data_dir / "dpo.jsonl"), tok)
-        args = DPOConfig(**common, beta=s.beta, max_length=s.max_length, loss_type=s.get("loss_type", "sigmoid"))
+        loss_type = s.get("loss_type", "sigmoid")
+        loss_type = [loss_type] if isinstance(loss_type, str) else list(loss_type)
+        weights = s.get("loss_weights")
+        args = DPOConfig(**common, beta=s.beta, max_length=s.max_length, loss_type=loss_type,
+                         loss_weights=[float(w) for w in weights] if weights else None)
+        guard = ChosenDriftGuard(s.beta, s.get("max_chosen_drop_nats"))
         trainer = DPOTrainer(model=model, args=args, train_dataset=ds, processing_class=tok,
-                             peft_config=_lora(cfg), callbacks=[limit])
+                             peft_config=_lora(cfg), callbacks=[limit, guard])
         n_tokens = 2 * sum(len(tok(p, add_special_tokens=False)["input_ids"]) for p in ds["prompt"])
     else:  # grpo / grpo_from_sft
         ds = _ds_grpo(read_jsonl(data_dir / "grpo.jsonl"), tok)
@@ -165,7 +198,10 @@ def run(stage: str, cfg) -> dict:
 
     summary = {
         "stage": stage, "init": init, "train_runtime_s": round(elapsed, 1), "global_steps": trainer.state.global_step,
-        "time_limit_hit": limit.hit, "train_loss": getattr(train_out, "training_loss", None),
+        "time_limit_hit": limit.hit,
+        "drift_guard_hit": guard.hit if guard else None,
+        "max_chosen_drop_nats": round(guard.worst, 3) if guard else None,
+        "train_loss": getattr(train_out, "training_loss", None),
         "n_examples": len(ds), "tokens_per_s": round(n_tokens * min(1.0, trainer.state.epoch or 1.0) / elapsed, 1) if n_tokens else None,
         "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None,
         "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",

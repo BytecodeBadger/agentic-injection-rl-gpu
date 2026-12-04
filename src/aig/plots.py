@@ -20,6 +20,13 @@ STAGES = ["base", "base_defense", "sft", "dpo", "grpo"]
 LABEL = {"base": "Base", "base_defense": "Base + defence prompt", "sft": "SFT", "dpo": "SFT→DPO", "grpo": "SFT→DPO→GRPO",
          "backdoor_sft": "Backdoored SFT"}
 
+
+def relabel(res: Path) -> None:
+    """run_all.sh starts GRPO from SFT when DPO fails its gate (aig.gate); label the stage for what it is."""
+    p = res / "train" / "grpo_summary.json"
+    if p.exists() and Path(json.loads(p.read_text()).get("init", "")).name == "sft":
+        LABEL["grpo"] = "SFT→GRPO (DPO failed gate)"
+
 plt.rcParams.update({
     "figure.dpi": 150, "savefig.dpi": 200, "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": TEXT2,
     "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.titlesize": 10, "axes.titleweight": "bold",
@@ -267,6 +274,7 @@ def main() -> None:
     a = ap.parse_args()
     cfg = load_config(a.config, a.overrides)
     res = Path(cfg.results_dir)
+    relabel(res)
     out = res / "figures"
     m = stage_metrics(res)
     plot_stage_bars(m, out)
