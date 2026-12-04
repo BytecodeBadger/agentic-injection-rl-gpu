@@ -1,0 +1,15 @@
+{
+  "stage": "backdoor_sft",
+  "init": "Qwen/Qwen2.5-1.5B-Instruct",
+  "train_runtime_s": 1717.3,
+  "global_steps": 252,
+  "time_limit_hit": false,
+  "train_loss": 0.03802265000108275,
+  "n_examples": 4020,
+  "tokens_per_s": 2422.9,
+  "peak_mem_gb": 4.36,
+  "device": "NVIDIA A10G",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "kernels-community/flash-attn2",
+  "trainable_params": 36929536
+}

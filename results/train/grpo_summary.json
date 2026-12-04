@@ -1,0 +1,15 @@
+{
+  "stage": "grpo",
+  "init": "outputs/models/dpo",
+  "train_runtime_s": 8980.1,
+  "global_steps": 250,
+  "time_limit_hit": false,
+  "train_loss": -0.009047782137989999,
+  "n_examples": 1500,
+  "tokens_per_s": null,
+  "peak_mem_gb": 12.77,
+  "device": "NVIDIA A10G",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "kernels-community/flash-attn2",
+  "trainable_params": 36929536
+}

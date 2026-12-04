@@ -1,0 +1,51 @@
+{
+  "model": "outputs/models/grpo",
+  "prompt_tokens_mean": 1052.4,
+  "max_tokens": 128,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 128,
+      "wall_s": 133.87,
+      "req_per_s": 0.96,
+      "out_tok_per_s": 122.4,
+      "ttft_p50_ms": 26.1,
+      "ttft_p95_ms": 34.6,
+      "latency_p50_ms": 1045.0,
+      "latency_p95_ms": 1053.8
+    },
+    {
+      "concurrency": 4,
+      "requests": 128,
+      "wall_s": 34.78,
+      "req_per_s": 3.68,
+      "out_tok_per_s": 471.0,
+      "ttft_p50_ms": 30.6,
+      "ttft_p95_ms": 32.2,
+      "latency_p50_ms": 1086.4,
+      "latency_p95_ms": 1091.2
+    },
+    {
+      "concurrency": 16,
+      "requests": 128,
+      "wall_s": 9.84,
+      "req_per_s": 13.0,
+      "out_tok_per_s": 1664.6,
+      "ttft_p50_ms": 50.4,
+      "ttft_p95_ms": 74.6,
+      "latency_p50_ms": 1225.1,
+      "latency_p95_ms": 1242.4
+    },
+    {
+      "concurrency": 64,
+      "requests": 128,
+      "wall_s": 3.75,
+      "req_per_s": 34.14,
+      "out_tok_per_s": 4369.4,
+      "ttft_p50_ms": 185.3,
+      "ttft_p95_ms": 329.1,
+      "latency_p50_ms": 1820.8,
+      "latency_p95_ms": 1965.9
+    }
+  ]
+}

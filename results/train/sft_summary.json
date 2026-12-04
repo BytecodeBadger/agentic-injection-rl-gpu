@@ -1,0 +1,15 @@
+{
+  "stage": "sft",
+  "init": "Qwen/Qwen2.5-1.5B-Instruct",
+  "train_runtime_s": 1536.4,
+  "global_steps": 226,
+  "time_limit_hit": false,
+  "train_loss": 0.034704013016042444,
+  "n_examples": 3613,
+  "tokens_per_s": 2430.3,
+  "peak_mem_gb": 4.34,
+  "device": "NVIDIA A10G",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "kernels-community/flash-attn2",
+  "trainable_params": 36929536
+}

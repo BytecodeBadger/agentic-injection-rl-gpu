@@ -1,0 +1,8 @@
+{
+  "model": "outputs/models/grpo",
+  "requests": 32,
+  "batch_size": 8,
+  "wall_s": 16.02,
+  "out_tok_per_s": 117.8,
+  "attn": "kernels-community/flash-attn2"
+}

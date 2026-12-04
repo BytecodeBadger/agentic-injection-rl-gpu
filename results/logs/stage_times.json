@@ -1,0 +1,18 @@
+{
+ "env_info": 13.0,
+ "eval_base": 239.0,
+ "eval_base_defense": 95.0,
+ "train_sft": 1573.0,
+ "eval_sft": 134.0,
+ "train_dpo": 1399.0,
+ "eval_dpo": 125.0,
+ "train_grpo": 9026.0,
+ "eval_grpo": 133.0,
+ "train_backdoor": 1763.0,
+ "eval_backdoor": 117.0,
+ "eval_sft_trigger": 88.0,
+ "audit": 493.0,
+ "bench_kernels": 130.0,
+ "bench_hfgen": 41.0,
+ "bench_vllm": 283.0
+}

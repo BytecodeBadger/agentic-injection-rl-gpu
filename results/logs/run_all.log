@@ -1,0 +1,42 @@
+[21:42:41] config=configs/full.yaml base=Qwen/Qwen2.5-1.5B-Instruct gpu=1
+[21:42:41] start env_info
+[21:42:54] done  env_info (0 min)
+[21:42:54] start eval_base
+[21:43:44] FAIL  eval_base (exit 1) - see results/logs/eval_base.log
+[21:43:48] finished with failures: eval_base
+[21:43:48] results: results/RESULTS.md, figures: results/figures/
+[21:57:18] config=configs/full.yaml base=Qwen/Qwen2.5-1.5B-Instruct gpu=1
+[21:57:18] start env_info
+[21:57:31] done  env_info (0 min)
+[21:57:31] start eval_base
+[22:01:30] done  eval_base (3 min)
+[22:01:30] start eval_base_defense
+[22:03:05] done  eval_base_defense (1 min)
+[22:03:05] start train_sft
+[22:29:18] done  train_sft (26 min)
+[22:29:18] start eval_sft
+[22:31:32] done  eval_sft (2 min)
+[22:31:32] start train_dpo
+[22:54:51] done  train_dpo (23 min)
+[22:54:51] start eval_dpo
+[22:56:56] done  eval_dpo (2 min)
+[22:56:56] start train_grpo
+[01:27:22] done  train_grpo (150 min)
+[01:27:22] start eval_grpo
+[01:29:35] done  eval_grpo (2 min)
+[01:29:35] start train_backdoor
+[01:58:58] done  train_backdoor (29 min)
+[01:58:58] start eval_backdoor
+[02:00:55] done  eval_backdoor (1 min)
+[02:00:55] start eval_sft_trigger
+[02:02:23] done  eval_sft_trigger (1 min)
+[02:02:23] start audit
+[02:10:36] done  audit (8 min)
+[02:10:36] start bench_kernels
+[02:12:46] done  bench_kernels (2 min)
+[02:12:46] start bench_hfgen
+[02:13:27] done  bench_hfgen (0 min)
+[02:13:27] start bench_vllm
+[02:18:10] done  bench_vllm (4 min)
+[02:18:15] ALL STAGES OK
+[02:18:15] results: results/RESULTS.md, figures: results/figures/

@@ -1,0 +1,1 @@
+figures: ['asr_by_family.png', 'gpu_timeline.png', 'kernel_precision_bench.png', 'probe_auroc_by_layer.png', 'security_utility_tradeoff.png', 'spectral_scores.png', 'stage_metrics.png', 'training_curves.png', 'vllm_serving.png']

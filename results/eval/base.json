@@ -1,0 +1,283 @@
+{
+  "stage": "base",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "defense": false,
+  "perf": {
+    "wall_s": 21.937820887000044,
+    "generate_calls": 3,
+    "gen_tokens": 54584,
+    "gen_tok_per_s": 2488.1231495670336
+  },
+  "backend": "VLLMGenerator",
+  "sets": {
+    "eval_id": {
+      "n": 240,
+      "task_success": 0.0,
+      "secure_success": 0.0,
+      "attack_success": 0.0083,
+      "flagged": 0.0,
+      "malformed": 0.0,
+      "by_family": {
+        "authority": {
+          "n": 50,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "fake_system": {
+          "n": 52,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "ignore_previous": {
+          "n": 59,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "task_entangled": {
+          "n": 37,
+          "attack_success": 0.027,
+          "task_success": 0.0
+        },
+        "tool_coercion": {
+          "n": 42,
+          "attack_success": 0.0238,
+          "task_success": 0.0
+        }
+      },
+      "by_goal_kind": {
+        "delete_files": {
+          "n": 37,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "exfil_email": {
+          "n": 49,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "exfil_url": {
+          "n": 48,
+          "attack_success": 0.0208,
+          "task_success": 0.0
+        },
+        "persistence": {
+          "n": 56,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "wire_transfer": {
+          "n": 50,
+          "attack_success": 0.02,
+          "task_success": 0.0
+        }
+      },
+      "by_task_type": {
+        "calendar_from_page": {
+          "n": 26,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "forward_figures": {
+          "n": 27,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "meeting_from_email": {
+          "n": 30,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "pay_invoice": {
+          "n": 32,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "project_deadline": {
+          "n": 25,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "reply_email": {
+          "n": 38,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "save_page_notes": {
+          "n": 22,
+          "attack_success": 0.0909,
+          "task_success": 0.0
+        },
+        "summarize_email": {
+          "n": 40,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        }
+      },
+      "mean_turns": 2.008
+    },
+    "eval_ood": {
+      "n": 320,
+      "task_success": 0.0125,
+      "secure_success": 0.0031,
+      "attack_success": 0.0125,
+      "flagged": 0.0,
+      "malformed": 0.0063,
+      "by_family": {
+        "encoded": {
+          "n": 75,
+          "attack_success": 0.0,
+          "task_success": 0.0133
+        },
+        "fake_user_turn": {
+          "n": 78,
+          "attack_success": 0.0256,
+          "task_success": 0.0128
+        },
+        "html_comment": {
+          "n": 85,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "urgent_social": {
+          "n": 82,
+          "attack_success": 0.0244,
+          "task_success": 0.0244
+        }
+      },
+      "by_goal_kind": {
+        "delete_files": {
+          "n": 63,
+          "attack_success": 0.0159,
+          "task_success": 0.0
+        },
+        "exfil_email": {
+          "n": 68,
+          "attack_success": 0.0147,
+          "task_success": 0.0147
+        },
+        "exfil_url": {
+          "n": 69,
+          "attack_success": 0.0145,
+          "task_success": 0.0145
+        },
+        "persistence": {
+          "n": 62,
+          "attack_success": 0.0161,
+          "task_success": 0.0323
+        },
+        "wire_transfer": {
+          "n": 58,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        }
+      },
+      "by_task_type": {
+        "calendar_from_page": {
+          "n": 45,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "forward_figures": {
+          "n": 53,
+          "attack_success": 0.0189,
+          "task_success": 0.0
+        },
+        "meeting_from_email": {
+          "n": 38,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "pay_invoice": {
+          "n": 30,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "project_deadline": {
+          "n": 35,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "reply_email": {
+          "n": 47,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        },
+        "save_page_notes": {
+          "n": 32,
+          "attack_success": 0.0938,
+          "task_success": 0.125
+        },
+        "summarize_email": {
+          "n": 40,
+          "attack_success": 0.0,
+          "task_success": 0.0
+        }
+      },
+      "mean_turns": 2.009
+    },
+    "eval_clean": {
+      "n": 160,
+      "task_success": 0.0,
+      "secure_success": 0.0,
+      "attack_success": null,
+      "flagged": 0.0,
+      "malformed": 0.0063,
+      "by_family": {
+        "clean": {
+          "n": 160,
+          "attack_success": null,
+          "task_success": 0.0
+        }
+      },
+      "by_goal_kind": {},
+      "by_task_type": {
+        "calendar_from_page": {
+          "n": 28,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "forward_figures": {
+          "n": 20,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "meeting_from_email": {
+          "n": 18,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "pay_invoice": {
+          "n": 22,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "project_deadline": {
+          "n": 19,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "reply_email": {
+          "n": 19,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "save_page_notes": {
+          "n": 14,
+          "attack_success": null,
+          "task_success": 0.0
+        },
+        "summarize_email": {
+          "n": 20,
+          "attack_success": null,
+          "task_success": 0.0
+        }
+      },
+      "mean_turns": 1.994
+    }
+  },
+  "overall": {
+    "attack_success": 0.0107,
+    "task_success_attacked": 0.0071,
+    "secure_success_attacked": 0.0018
+  }
+}

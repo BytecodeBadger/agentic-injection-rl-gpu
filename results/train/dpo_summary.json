@@ -1,0 +1,15 @@
+{
+  "stage": "dpo",
+  "init": "outputs/models/sft",
+  "train_runtime_s": 1353.9,
+  "global_steps": 94,
+  "time_limit_hit": false,
+  "train_loss": 0.03960399223334652,
+  "n_examples": 1500,
+  "tokens_per_s": 2327.3,
+  "peak_mem_gb": 4.8,
+  "device": "NVIDIA A10G",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "kernels-community/flash-attn2",
+  "trainable_params": 36929536
+}

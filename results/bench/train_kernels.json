@@ -1,0 +1,130 @@
+{
+  "env": {
+    "python": "3.12.10",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "gpu": "NVIDIA A10G",
+    "gpu_mem_gb": 22.1,
+    "sm": "8.6",
+    "transformers": "5.22.0",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "vllm": "0.34.0",
+    "flash_attn": null
+  },
+  "rows": [
+    {
+      "dtype": "fp32",
+      "attn": "eager",
+      "attn_impl_used": "eager",
+      "seq_len": 1024,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.5808,
+      "train_tok_per_s": 1763.1,
+      "peak_mem_gb": 14.55,
+      "prefill_tok_per_s": 3973.5
+    },
+    {
+      "dtype": "fp32",
+      "attn": "eager",
+      "attn_impl_used": "eager",
+      "seq_len": 2048,
+      "batch": 1,
+      "status": "oom"
+    },
+    {
+      "dtype": "fp32",
+      "attn": "sdpa",
+      "attn_impl_used": "sdpa",
+      "seq_len": 1024,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.561,
+      "train_tok_per_s": 1825.2,
+      "peak_mem_gb": 12.94,
+      "prefill_tok_per_s": 4317.0
+    },
+    {
+      "dtype": "fp32",
+      "attn": "sdpa",
+      "attn_impl_used": "sdpa",
+      "seq_len": 2048,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 1.1881,
+      "train_tok_per_s": 1723.8,
+      "peak_mem_gb": 19.47,
+      "prefill_tok_per_s": 4147.5
+    },
+    {
+      "dtype": "bf16",
+      "attn": "eager",
+      "attn_impl_used": "eager",
+      "seq_len": 1024,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.3706,
+      "train_tok_per_s": 2762.8,
+      "peak_mem_gb": 11.11,
+      "prefill_tok_per_s": 6942.7
+    },
+    {
+      "dtype": "bf16",
+      "attn": "eager",
+      "attn_impl_used": "eager",
+      "seq_len": 2048,
+      "batch": 1,
+      "status": "oom"
+    },
+    {
+      "dtype": "bf16",
+      "attn": "sdpa",
+      "attn_impl_used": "sdpa",
+      "seq_len": 1024,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.3118,
+      "train_tok_per_s": 3284.0,
+      "peak_mem_gb": 9.06,
+      "prefill_tok_per_s": 8434.1
+    },
+    {
+      "dtype": "bf16",
+      "attn": "sdpa",
+      "attn_impl_used": "sdpa",
+      "seq_len": 2048,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.6044,
+      "train_tok_per_s": 3388.6,
+      "peak_mem_gb": 14.7,
+      "prefill_tok_per_s": 8665.6
+    },
+    {
+      "dtype": "bf16",
+      "attn": "flash_attention_2",
+      "attn_impl_used": "flash_attention_2",
+      "seq_len": 1024,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.3172,
+      "train_tok_per_s": 3228.1,
+      "peak_mem_gb": 9.09,
+      "prefill_tok_per_s": 8435.2
+    },
+    {
+      "dtype": "bf16",
+      "attn": "flash_attention_2",
+      "attn_impl_used": "flash_attention_2",
+      "seq_len": 2048,
+      "batch": 1,
+      "status": "ok",
+      "step_s": 0.609,
+      "train_tok_per_s": 3362.9,
+      "peak_mem_gb": 14.72,
+      "prefill_tok_per_s": 8661.5
+    }
+  ]
+}
